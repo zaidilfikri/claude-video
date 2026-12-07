@@ -1,0 +1,15 @@
+{
+  "saiz": [1080, 1920],
+  "suara": "suara.mp3",
+  "muzik": "lagu.mp3",
+  "volum_muzik": 0.15,
+  "zoom": true,
+  "peralihan": 0.5,
+  "posisi_teks": "bawah",
+  "kotak": false,
+  "babak": [
+    { "gambar": "1.jpg", "teks": "Tahun 2015, aku keluar rumah dengan RM50 dalam poket.", "durasi": 4 },
+    { "gambar": "2.jpg", "teks": "Kerja pertama aku? Cuci pinggan di kedai mamak." },
+    { "gambar": "3.jpg", "teks": "Tapi malam tu, satu benda berlaku yang ubah hidup aku...", "posisi": "tengah", "kotak": true }
+  ]
+}
