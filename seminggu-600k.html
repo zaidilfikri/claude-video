@@ -228,52 +228,52 @@ const ticks = [...document.querySelectorAll("#ring .tick")];
 // ---------- babak ----------
 const scenes = [
   // HOOK: "Seminggu je. Satu video aku cecah 600 ribu view."
-  { id: "s1", start: 0.0, end: 1.3, draw(lt) {
+  { id: "s1", start: 0.0, end: 1.5, draw(lt) {
       slam($("s1w"), prog(lt, 0, .7), 2.2, 44);
       const [sx, sy] = shake(lt, 16 * (1 - prog(lt, 0, .6)), 1);
       $("s1").style.transform = `translate(${sx}px,${sy}px) scale(${lerp(1, 1.06, prog(lt, .6, 1.3))})`;
   }},
-  { id: "s2", start: 1.3, end: 3.0, draw(lt) {
-      const c = ease.out(prog(lt, 0, 1.1));
+  { id: "s2", start: 1.5, end: 5.4, draw(lt) {
+      const c = ease.out(prog(lt, 1.7, 2.9));
       $("s2n").textContent = fmtK(c * 600000);
-      const land = prog(lt, 1.1, 1.35);
-      $("s2n").style.transform = `scale(${lt < 1.1 ? lerp(.85, 1, c) : lerp(1.12, 1, ease.out(land))})`;
+      const land = prog(lt, 2.9, 3.15);
+      $("s2n").style.transform = `scale(${lt < 2.9 ? lerp(.85, 1, c) : lerp(1.12, 1, ease.out(land))})`;
       $("s2l").style.opacity = prog(lt, .2, .5);
       particles.forEach((el, i) => {
         const x = rnd(i) * 1080, y0 = 400 + rnd(i + 50) * 1200, sp = 80 + rnd(i + 7) * 260;
         el.style.transform = `translate(${x + Math.sin(lt * 2 + i) * 20}px, ${y0 - lt * sp}px) scale(${.4 + rnd(i + 3) * 1.4})`;
         el.style.opacity = (.3 + rnd(i + 9) * .7) * prog(lt, 0, .3);
       });
-      const [sx, sy] = shake(lt, lt > 1.1 ? 12 * (1 - land) : 0, 2);
+      const [sx, sy] = shake(lt, lt > 2.9 ? 12 * (1 - land) : 0, 2);
       $("s2").style.transform = `translate(${sx}px,${sy}px)`;
   }},
 
   // BABAK 1: "Sebelum ni, video aku dapat bawah 100 view je. Follower pun 282 orang sahaja."
-  { id: "s3", start: 3.0, end: 10.0, draw(lt) {
-      const h = ease.outExpo(prog(lt, 0, .6));
+  { id: "s3", start: 5.4, end: 13.35, draw(lt) {
+      const h = ease.outExpo(prog(lt, .96, 1.5));
       $("s3h").style.transform = `translateX(${lerp(-1100, 0, h)}px) skewX(${lerp(-25, 0, h)}deg)`;
       // setiap angka: mendarat, kemudian mengecil & pudar (sebab ia angka "lama")
-      [["s3a", 1.0], ["s3b", 3.0]].forEach(([id, t0]) => {
+      [["s3a", 2.9], ["s3b", 5.7]].forEach(([id, t0]) => {
         const el = $(id), inn = ease.outExpo(prog(lt, t0, t0 + .6)), fade = ease.inOut(prog(lt, t0 + 1.4, t0 + 2.2));
         el.style.opacity = clamp(prog(lt, t0, t0 + .12)) * lerp(1, .35, fade);
         el.style.transform = `scale(${lerp(1.6, 1, inn) * lerp(1, .78, fade)}) translateY(${fade * 20}px)`;
         el.style.filter = `blur(${lerp(30, 0, inn)}px) grayscale(1)`;
       });
-      const out = ease.inExpo(prog(lt, 6.6, 7.0));
+      const out = ease.inExpo(prog(lt, 7.55, 7.95));
       $("s3").style.transform = `scale(${lerp(1, 1.5, out)})`;
       $("s3").style.filter = `blur(${out * 24}px)`;
   }},
 
   // BABAK 2: "Minggu tu, aku ubah satu benda. Aku belajar dan kaji dengan lebih mendalam, guna Claude. Itu je."
-  { id: "s4", start: 10.0, end: 12.0, draw(lt) {
-      $("s4k").style.opacity = prog(lt, 0, .3);
-      [["s4a", .15], ["s4b", .3]].forEach(([id, d]) => {
+  { id: "s4", start: 13.35, end: 15.8, draw(lt) {
+      $("s4k").style.opacity = prog(lt, .25, .55);
+      [["s4a", 1.35], ["s4b", 1.65]].forEach(([id, d]) => {
         const p = ease.outExpo(prog(lt, d, d + .8)), v = 1 - p;
         $(id).style.transform = `scaleX(${lerp(5, 1, p)}) scaleY(${lerp(.6, 1, p)})`;
         $(id).style.opacity = prog(lt, d, d + .05);
         $(id).style.textShadow = [1, 2, 3, 4].map(k => `${-k * 60 * v}px 0 0 rgba(10,10,10,${.35 / k})`).join(",");
       });
-      const v = 1 - ease.outExpo(prog(lt, .15, 1.1));
+      const v = 1 - ease.outExpo(prog(lt, 1.35, 2.3));
       speedLines.forEach((l, i) => {
         const y = 300 + rnd(i + 20) * 1300, len = 200 + rnd(i) * 500, sp = 2500 + rnd(i + 4) * 2500;
         const x = 1200 - ((lt * sp + rnd(i + 8) * 2000) % 2600);
@@ -282,72 +282,72 @@ const scenes = [
       const [sx, sy] = shake(lt, 10 * v, 5);
       $("s4").style.transform = `translate(${sx}px,${sy}px)`;
   }},
-  { id: "s5", start: 12.0, end: 18.0, draw(lt) {
+  { id: "s5", start: 15.8, end: 21.0, draw(lt) {
       const e = ease.outExpo(prog(lt, 0, .5));
       $("s5p").style.transform = `translateY(${lerp(140, 0, e)}px) scale(${lerp(.9, 1, e)})`;
       $("s5p").style.opacity = e;
       $("s5l").style.opacity = prog(lt, .1, .4);
-      const n = Math.floor(clamp((lt - .4) * 16, 0, typedChars.length));
+      const n = Math.floor(clamp((lt - .22) * 14.5, 0, typedChars.length));
       typedChars.forEach((c, i) => c.style.visibility = i < n ? "visible" : "hidden");
       document.querySelectorAll("#typed .hl").forEach(h => {
         h.style.background = n > +[...h.querySelectorAll(".ch")].pop().dataset.i ? "rgba(255,31,48,.85)" : "transparent";
       });
       $("cursor").style.opacity = (Math.floor(lt * 3) % 2 === 0 || n < typedChars.length) ? 1 : 0;
       if (n > 0) typedChars[n - 1].after($("cursor")); else $("typed").prepend($("cursor"));
-      slam($("s5a"), prog(lt, 3.0, 3.6), 1.7, 30);
-      slam($("s5b"), prog(lt, 3.5, 4.1), 2.0, 36);
-      const [sx, sy] = shake(lt, 12 * (1 - prog(lt, 3.6, 4.0)) * (lt > 3.6 ? 1 : 0), 7);
-      const z = ease.inExpo(prog(lt, 5.6, 6.0));
+      slam($("s5a"), prog(lt, 2.85, 3.45), 1.7, 30);
+      slam($("s5b"), prog(lt, 3.16, 3.76), 2.0, 36);
+      const [sx, sy] = shake(lt, 12 * (1 - prog(lt, 3.76, 4.16)) * (lt > 3.76 ? 1 : 0), 7);
+      const z = ease.inExpo(prog(lt, 4.8, 5.2));
       $("s5").style.transform = `translate(${sx}px,${sy}px) scale(${lerp(1, 2.4, z)})`;
       $("s5").style.filter = `blur(${z * 20}px)`;
   }},
 
   // BABAK 3: "Hasilnya? 600 ribu view. Follower naik sampai 2 ribu lebih. Engagement pun naik."
-  { id: "s6", start: 18.0, end: 25.0, draw(lt) {
+  { id: "s6", start: 21.0, end: 28.4, draw(lt) {
       const h = ease.outExpo(prog(lt, 0, .5));
       $("s6h").style.transform = `translateY(${lerp(-200, 0, h)}px)`;
       $("s6h").style.opacity = h;
       // baris 1: 0 -> 600K
-      const c1 = ease.out(prog(lt, .7, 1.9));
-      $("r1").style.opacity = prog(lt, .7, .85);
+      const c1 = ease.out(prog(lt, 1.08, 2.3));
+      $("r1").style.opacity = prog(lt, 1.08, 1.23);
       $("r1n").textContent = fmtK(c1 * 600000);
       // baris 2: 282 -> 2K+
-      const c2 = ease.out(prog(lt, 2.4, 3.6));
-      $("r2").style.opacity = prog(lt, 2.4, 2.55);
+      const c2 = ease.out(prog(lt, 3.18, 4.8));
+      $("r2").style.opacity = prog(lt, 3.18, 3.33);
       $("r2n").textContent = c2 >= 1 ? "2K+" : Math.round(lerp(282, 2000, c2)).toLocaleString("en");
       // baris 3: ENGAGEMENT + anak panah naik
-      const c3 = prog(lt, 4.2, 4.8);
+      const c3 = prog(lt, 5.54, 6.1);
       slam($("r3"), c3, 1.6, 28);
-      $("arrow").style.transform = `translateY(${lerp(80, 0, ease.back(prog(lt, 4.4, 5.0))) + Math.sin(lt * 6) * 6 * (lt > 5 ? 1 : 0)}px)`;
+      $("arrow").style.transform = `translateY(${lerp(80, 0, ease.back(prog(lt, 5.7, 6.3))) + Math.sin(lt * 6) * 6 * (lt > 6.3 ? 1 : 0)}px)`;
       // setiap kali nombor "mendarat": baris bercahaya merah + gegar
-      [["r1n", 1.9], ["r2n", 3.6]].forEach(([id, tl]) => {
+      [["r1n", 2.3], ["r2n", 4.8]].forEach(([id, tl]) => {
         const g = 1 - prog(lt, tl, tl + .5);
         $(id).style.textShadow = lt >= tl ? `0 0 ${30 + 60 * g}px var(--red), 0 0 ${90 + 80 * g}px var(--red)` : "none";
         $(id).style.color = lt >= tl ? "#fff" : "rgba(255,255,255,.85)";
         $(id).style.transform = `scale(${lt >= tl ? lerp(1, 1.1, g) : 1})`;
       });
-      const hits = [1.9, 3.6, 4.8].map(tl => lt >= tl ? 1 - prog(lt, tl, tl + .25) : 0);
+      const hits = [2.3, 4.8, 6.1].map(tl => lt >= tl ? 1 - prog(lt, tl, tl + .25) : 0);
       const [sx, sy] = shake(lt, 14 * Math.max(...hits), 9);
-      const z = ease.inExpo(prog(lt, 6.6, 7.0));
+      const z = ease.inExpo(prog(lt, 7.0, 7.4));
       $("s6").style.transform = `translate(${sx}px,${sy}px) scale(${lerp(1, 1.6, z)})`;
       $("s6").style.filter = `blur(${z * 24}px)`;
   }},
 
   // PENUTUP: "Ni pengalaman aku. Nak tahu langkah penuh? Follow untuk part 2."
-  { id: "s7", start: 25.0, end: 27.4, draw(lt) {
-      $("s7t").style.opacity = prog(lt, 0, .4);
-      const p = ease.inOut(prog(lt, 0, 1.8));
+  { id: "s7", start: 28.4, end: 31.35, draw(lt) {
+      $("s7t").style.opacity = prog(lt, .19, .5);
+      const p = ease.inOut(prog(lt, 0, 2.4));
       $("arc").setAttribute("stroke-dashoffset", 490 * (1 - p));
       ticks.forEach((t, i) => t.setAttribute("opacity", i / ticks.length < p ? .9 : .2));
       $("ring").style.transform = `rotate(${lt * 40}deg) scale(${lerp(.7, 1, ease.outExpo(prog(lt, 0, .6)))})`;
       $("core").style.transform = `scale(${1 + .15 * Math.sin(lt * 9)})`;
-      const n = Math.floor(clamp((lt - .5) * 20, 0, waitChars.length));
+      const n = Math.floor(clamp((lt - 1.77) * 27, 0, waitChars.length));
       waitChars.forEach((c, i) => c.style.visibility = i < n ? "visible" : "hidden");
-      const z = ease.inExpo(prog(lt, 2.0, 2.4));
+      const z = ease.inExpo(prog(lt, 2.6, 2.95));
       $("s7").style.transform = `scale(${lerp(1, 9, z)})`;
   }},
-  { id: "s8", start: 27.4, end: 29.5, draw(lt) {
-      slam($("s8a"), prog(lt, 0, .7), 1.7, 30);
+  { id: "s8", start: 31.35, end: 33.8, draw(lt) {
+      slam($("s8a"), prog(lt, .1, .8), 1.7, 30);
       $("s8b").style.opacity = prog(lt, .5, .9);
       $("s8b").style.letterSpacing = `${lerp(.6, .3, ease.out(prog(lt, .5, 1.2)))}em`;
       $("s8a").style.transform += ` scale(${1 + .03 * Math.sin(lt * 5) * prog(lt, .8, 1.2)})`;
