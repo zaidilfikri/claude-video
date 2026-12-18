@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetic Typography — Red Cinematic</title>
+<style>
+  :root { --red: #ff1f30; --red-deep: #b0000f; --bg: #07070a; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+
+  /* Kanvas video: 1080 x 1920 (TikTok / Reels / Shorts) */
+  #stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1080px; height: 1920px; overflow: hidden;
+    transform: translate(-50%, -50%) scale(var(--fit, 1));
+    background: var(--bg); color: #fff;
+    font-family: Inter, "Arial Black", Impact, sans-serif; font-weight: 900;
+  }
+  .scene { position: absolute; inset: 0; display: flex; flex-direction: column;
+           align-items: center; justify-content: center; visibility: hidden; }
+  .big { text-transform: uppercase; line-height: .86; letter-spacing: -0.045em; white-space: nowrap; }
+  .line { display: block; will-change: transform, filter, opacity; }
+
+  /* 1. NO WAY */
+  #s1 { background: #f2f2f2; color: #0a0a0a; }
+  #s1 .big { font-size: 330px; text-align: center; }
+
+  /* 2. OKAY */
+  #s2 { background: radial-gradient(circle at 50% 50%, #3a0006 0%, #0a0003 55%, #000 100%); }
+  #s2 .word { font-size: 290px; display: flex; }
+  #s2 .word span { display: inline-block; color: #fff;
+                   text-shadow: 0 0 30px var(--red), 0 0 90px var(--red), 0 0 160px var(--red-deep); }
+  .particle { position: absolute; width: 10px; height: 10px; border-radius: 50%;
+              background: var(--red); box-shadow: 0 0 20px 4px var(--red); }
+
+  /* 3. ALL YOU NEED IS TO WRITE */
+  #s3 { background-color: #050507;
+        background-image: radial-gradient(rgba(255,255,255,.16) 1.6px, transparent 1.6px);
+        background-size: 36px 36px; align-items: flex-start; padding-left: 70px; }
+  #s3 .l1 { font-size: 132px; }
+  #s3 .l2 { font-size: 92px; font-weight: 500; letter-spacing: .12em; margin: 26px 0 18px 330px; }
+  #s3 .l3 { font-size: 270px; color: var(--red); text-shadow: 0 0 60px rgba(255,31,48,.55); transform-origin: left bottom; }
+  .streak { position: absolute; left: 0; height: 6px; width: 700px; border-radius: 6px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.9), var(--red), transparent);
+            filter: blur(1px); box-shadow: 0 0 30px var(--red); }
+
+  /* 4. PROMPT BOX */
+  #s4 { background: radial-gradient(circle at 50% 45%, #1c0306 0%, #060608 60%); }
+  .label { font: 600 34px "JetBrains Mono", monospace; letter-spacing: .35em; color: rgba(255,255,255,.55); margin-bottom: 40px; }
+  .panel { width: 920px; padding: 60px 56px; border-radius: 34px;
+           background: linear-gradient(160deg, rgba(40,44,90,.85), rgba(18,18,40,.9));
+           border: 2px solid rgba(255,255,255,.18);
+           box-shadow: 0 0 0 1px rgba(255,31,48,.4), 0 30px 120px rgba(255,31,48,.35); }
+  .panel .head { display: flex; align-items: center; gap: 16px; margin-bottom: 36px;
+                 font: 600 30px "JetBrains Mono", monospace; color: rgba(255,255,255,.7); }
+  .dot { width: 18px; height: 18px; border-radius: 50%; background: var(--red); box-shadow: 0 0 18px var(--red); }
+  #typed { font: 600 66px/1.45 "JetBrains Mono", monospace; color: #fff; min-height: 300px; word-break: break-word; }
+  #typed .hl { background: rgba(255,31,48,.85); color: #fff; padding: 0 4px; }
+  #typed .ch { visibility: hidden; }
+  .cursor { display: inline-block; width: 6px; height: 72px; vertical-align: -12px; background: #fff; margin-left: 4px; }
+
+  /* 5. STRETCH */
+  #s5 { background: var(--red); color: #0a0a0a; }
+  #s5 .big { font-size: 200px; letter-spacing: -0.02em; }
+  .speed { position: absolute; height: 5px; background: #0a0a0a; border-radius: 4px; }
+
+  /* 6. MORPHING SHAPES */
+  #s6 { background: #050507; }
+  #s6 .t1, #s6 .t2 { font-size: 168px; position: absolute; }
+  #s6 .t1 { top: 470px; }
+  #s6 .t2 { top: 1250px; color: transparent; -webkit-text-stroke: 5px #fff; }
+  #shape { width: 380px; height: 380px; background: var(--red); box-shadow: 0 0 120px rgba(255,31,48,.6); }
+
+  /* 7. LOADER */
+  #s7 { background: radial-gradient(circle at 50% 46%, #4a0008 0%, #140003 40%, #000 75%); }
+  #ring { width: 620px; height: 620px; }
+  #core { position: absolute; width: 150px; height: 150px; border-radius: 50%; top: calc(50% - 205px);
+          background: radial-gradient(circle, #fff 0 12%, var(--red) 30%, rgba(255,31,48,0) 70%); }
+  #wait { font-size: 84px; font-weight: 800; margin-top: 90px; letter-spacing: -0.02em; min-height: 110px; }
+  #wait .ch { visibility: hidden; }
+
+  /* 8. END CARD */
+  #s8 { background: var(--red); }
+  #s8 .big { font-size: 165px; text-align: center; color: #fff; }
+  #s8 .sub { margin-top: 50px; font: 700 44px "JetBrains Mono", monospace; letter-spacing: .3em; color: #0a0a0a; }
+
+  /* Overlay: kilat putih masa potong babak, grain, vignette */
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  #grain { position: absolute; inset: -50px; pointer-events: none; opacity: .13; mix-blend-mode: overlay;
+           background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  #vignette { position: absolute; inset: 0; pointer-events: none;
+              background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="scene" id="s1"><div class="big"><span class="line" id="s1a">NO</span><span class="line" id="s1b">WAY</span></div></div>
+
+  <div class="scene" id="s2"><div class="big word" id="s2w"></div></div>
+
+  <div class="scene" id="s3">
+    <span class="big line l1" id="s3a">ALL YOU NEED</span>
+    <span class="big line l2" id="s3b">IS TO</span>
+    <span class="big line l3" id="s3c">WRITE:</span>
+    <div class="streak" id="s3s"></div>
+  </div>
+
+  <div class="scene" id="s4">
+    <div class="label" id="s4l">PROMPT</div>
+    <div class="panel" id="s4p">
+      <div class="head"><div class="dot"></div>Claude</div>
+      <div id="typed"></div>
+    </div>
+  </div>
+
+  <div class="scene" id="s5"><div class="big line" id="s5w">STRETCH</div></div>
+
+  <div class="scene" id="s6">
+    <div class="big line t1" id="s6a">MORPHING</div>
+    <div id="shape"></div>
+    <div class="big line t2" id="s6b">SHAPES</div>
+  </div>
+
+  <div class="scene" id="s7">
+    <svg id="ring" viewBox="-110 -110 220 220"></svg>
+    <div id="core"></div>
+    <div id="wait"></div>
+  </div>
+
+  <div class="scene" id="s8">
+    <div class="big line" id="s8a">NOW<br>YOUR TURN</div>
+    <div class="sub" id="s8b">MADE WITH CLAUDE</div>
+  </div>
+
+  <div id="grain"></div>
+  <div id="vignette"></div>
+  <div id="flash"></div>
+</div>
+
+<script>
+/* ============================================================
+   Semua animasi dikira daripada SATU nombor: masa t (saat).
+   renderAt(t) melukis bingkai pada masa t. Sebab itu video
+   boleh dirender bingkai demi bingkai tanpa tersangkut/lag.
+   ============================================================ */
+
+// ---------- alat bantu ----------
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const prog  = (t, s, e) => clamp((t - s) / (e - s));       // 0→1 antara masa s dan e
+const lerp  = (a, b, p) => a + (b - a) * p;
+const rnd   = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }; // rawak tetap
+const ease = {
+  out:     p => 1 - Math.pow(1 - p, 3),
+  outExpo: p => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p),
+  inExpo:  p => p <= 0 ? 0 : Math.pow(2, 10 * p - 10),
+  inOut:   p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
+  back:    p => { const c = 2.2; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); },
+};
+const shake = (t, amt, seed = 0) => [
+  (rnd(Math.floor(t * 30) + seed) - .5) * 2 * amt,
+  (rnd(Math.floor(t * 30) + seed + 99) - .5) * 2 * amt,
+];
+
+// ---------- sediakan elemen yang dijana ----------
+"OKAY".split("").forEach(c => { const s = document.createElement("span"); s.textContent = c; $("s2w").appendChild(s); });
+
+const particles = [];
+for (let i = 0; i < 34; i++) {
+  const p = document.createElement("div"); p.className = "particle";
+  $("s2").appendChild(p); particles.push(p);
+}
+
+const PROMPT = "Create a 15-second cinematic animation";
+const HIGHLIGHT = ["15-second", "cinematic", "animation"];
+(function buildTyped() {
+  let html = "", i = 0;
+  PROMPT.split(" ").forEach((word, wi) => {
+    const cls = HIGHLIGHT.includes(word) ? "hl" : "";
+    html += `<span class="${cls}">` + [...word].map(c => `<span class="ch" data-i="${i++}">${c}</span>`).join("") + "</span>";
+    if (wi < PROMPT.split(" ").length - 1) html += `<span class="ch" data-i="${i++}"> </span>`;
+  });
+  $("typed").innerHTML = html + '<span class="cursor" id="cursor"></span>';
+})();
+const typedChars = [...document.querySelectorAll("#typed .ch")];
+
+const WAIT = "and wait for the magic.";
+$("wait").innerHTML = [...WAIT].map(c => `<span class="ch">${c === " " ? "&nbsp;" : c}</span>`).join("");
+const waitChars = [...document.querySelectorAll("#wait .ch")];
+
+(function buildRing() {
+  let svg = "";
+  for (let i = 0; i < 72; i++) {
+    const a = i / 72 * Math.PI * 2, r1 = i % 6 ? 92 : 86, r2 = 100;
+    svg += `<line class="tick" x1="${Math.sin(a) * r1}" y1="${-Math.cos(a) * r1}" x2="${Math.sin(a) * r2}" y2="${-Math.cos(a) * r2}" stroke="#fff" stroke-width="1.6" opacity=".25"/>`;
+  }
+  svg += `<circle id="arc" r="78" fill="none" stroke="#ff1f30" stroke-width="3" stroke-linecap="round" transform="rotate(-90)" stroke-dasharray="490" stroke-dashoffset="490"/>`;
+  $("ring").innerHTML = svg;
+})();
+const ticks = [...document.querySelectorAll("#ring .tick")];
+
+const speedLines = [];
+for (let i = 0; i < 14; i++) {
+  const l = document.createElement("div"); l.className = "speed";
+  $("s5").appendChild(l); speedLines.push(l);
+}
+
+// ---------- babak-babak (masa mula, masa tamat, fungsi lukis) ----------
+// lt = masa tempatan dalam babak (saat), p = 0→1 sepanjang babak
+const scenes = [
+  { id: "s1", start: 0.0, end: 1.6, draw(lt) {
+      [["s1a", 0, -1], ["s1b", .12, 1]].forEach(([id, delay, dir]) => {
+        const p = ease.outExpo(prog(lt, delay, delay + .7));
+        const [sx, sy] = shake(lt, 14 * (1 - p), delay * 10);
+        const push = lerp(1, 1.08, prog(lt, .7, 1.6));
+        $(id).style.transform = `translate(${dir * lerp(260, 0, p) + sx}px, ${sy}px) scale(${lerp(1.9, 1, p) * push})`;
+        $(id).style.filter = `blur(${lerp(40, 0, p)}px)`;
+        $(id).style.opacity = prog(lt, delay, delay + .15);
+      });
+  }},
+  { id: "s2", start: 1.6, end: 3.0, draw(lt) {
+      [...$("s2w").children].forEach((s, i) => {
+        const p = prog(lt, i * .06, i * .06 + .45);
+        s.style.transform = `translateY(${lerp(120, 0, ease.out(p))}px) scale(${lerp(.2, 1, ease.back(p))})`;
+        s.style.opacity = clamp(p * 3);
+        s.style.filter = `blur(${lerp(18, 0, ease.out(p))}px)`;
+      });
+      $("s2w").style.transform = `scale(${lerp(1, 1.12, ease.inOut(prog(lt, .5, 1.4)))})`;
+      particles.forEach((el, i) => {
+        const x = rnd(i) * 1080, y0 = 400 + rnd(i + 50) * 1200, sp = 80 + rnd(i + 7) * 260;
+        el.style.transform = `translate(${x + Math.sin(lt * 2 + i) * 20}px, ${y0 - lt * sp}px) scale(${.4 + rnd(i + 3) * 1.4})`;
+        el.style.opacity = (.3 + rnd(i + 9) * .7) * prog(lt, 0, .3);
+      });
+  }},
+  { id: "s3", start: 3.0, end: 5.3, draw(lt) {
+      const a = ease.outExpo(prog(lt, 0, .6));
+      $("s3a").style.transform = `translateX(${lerp(-1100, 0, a)}px) skewX(${lerp(-25, 0, a)}deg)`;
+      const b = ease.out(prog(lt, .3, .9));
+      $("s3b").style.opacity = b;
+      $("s3b").style.letterSpacing = `${lerp(.8, .12, b)}em`;
+      const c = ease.back(prog(lt, .55, 1.05));
+      $("s3c").style.transform = `scaleY(${c}) scaleX(${lerp(1.3, 1, ease.out(prog(lt, .55, 1.05)))})`;
+      const s = prog(lt, 1.1, 1.6);
+      $("s3s").style.top = "1150px";
+      $("s3s").style.transform = `translateX(${lerp(-800, 1200, ease.inOut(s))}px)`;
+      $("s3s").style.opacity = s > 0 && s < 1 ? 1 : 0;
+      document.querySelector("#s3").style.transform = `scale(${lerp(1.04, 1, ease.out(prog(lt, 0, 2.3)))})`;
+  }},
+  { id: "s4", start: 5.3, end: 8.4, draw(lt) {
+      const e = ease.outExpo(prog(lt, 0, .5));
+      $("s4p").style.transform = `translateY(${lerp(140, 0, e)}px) scale(${lerp(.9, 1, e)})`;
+      $("s4p").style.opacity = e;
+      $("s4l").style.opacity = prog(lt, .1, .4);
+      const n = Math.floor(clamp((lt - .45) * 17, 0, typedChars.length));
+      typedChars.forEach((c, i) => c.style.visibility = i < n ? "visible" : "hidden");
+      // highlight merah muncul hanya bila seluruh perkataan siap ditaip
+      document.querySelectorAll("#typed .hl").forEach(h => {
+        const last = +h.lastElementChild.dataset.i;
+        h.style.background = n > last ? "rgba(255,31,48,.85)" : "transparent";
+      });
+      $("cursor").style.opacity = (Math.floor(lt * 3) % 2 === 0 || n < typedChars.length) ? 1 : 0;
+      // ikut kursor: pindahkan kursor selepas aksara terakhir yang kelihatan
+      if (n > 0) typedChars[n - 1].after($("cursor")); else $("typed").prepend($("cursor"));
+      const z = ease.inExpo(prog(lt, 2.75, 3.1));
+      $("s4").style.transform = `scale(${lerp(1, 2.4, z)})`;
+      $("s4").style.filter = `blur(${z * 20}px)`;
+  }},
+  { id: "s5", start: 8.4, end: 10.0, draw(lt) {
+      const p = ease.outExpo(prog(lt, 0, .8));
+      const v = 1 - p; // "kelajuan" → panjang jalur kabur
+      const w = $("s5w");
+      w.style.transform = `scaleX(${lerp(5, 1, p)}) scaleY(${lerp(.6, 1, p)})`;
+      w.style.textShadow = [1, 2, 3, 4].map(k => `${-k * 60 * v}px 0 0 rgba(10,10,10,${.35 / k})`).join(",");
+      speedLines.forEach((l, i) => {
+        const y = 300 + rnd(i + 20) * 1300, len = 200 + rnd(i) * 500, sp = 2500 + rnd(i + 4) * 2500;
+        const x = 1200 - ((lt * sp + rnd(i + 8) * 2000) % 2600);
+        Object.assign(l.style, { top: `${y}px`, width: `${len}px`, transform: `translateX(${x}px)`, opacity: .15 + .6 * v });
+      });
+      const [sx, sy] = shake(lt, 10 * v, 5);
+      $("s5").style.transform = `translate(${sx}px,${sy}px)`;
+  }},
+  { id: "s6", start: 10.0, end: 11.9, draw(lt) {
+      const a = ease.outExpo(prog(lt, 0, .6)), b = ease.outExpo(prog(lt, .15, .75));
+      $("s6a").style.transform = `translateX(${lerp(1100, 0, a)}px)`;
+      $("s6b").style.transform = `translateX(${lerp(-1100, 0, b)}px)`;
+      // bentuk: segi empat → bulat → bintang-ish (clip-path) → segi empat condong
+      const m = ease.inOut((lt * .9) % 1), stage = Math.floor(lt * .9) % 2;
+      const radius = stage === 0 ? lerp(0, 50, m) : lerp(50, 12, m);
+      const sh = $("shape");
+      sh.style.borderRadius = `${radius}%`;
+      sh.style.transform = `rotate(${ease.inOut(prog(lt, 0, 1.9)) * 270}deg) scale(${lerp(0, 1, ease.back(prog(lt, .1, .6))) * (1 + .08 * Math.sin(lt * 8))})`;
+  }},
+  { id: "s7", start: 11.9, end: 14.2, draw(lt) {
+      const p = ease.inOut(prog(lt, 0, 1.6));
+      $("arc").setAttribute("stroke-dashoffset", 490 * (1 - p));
+      ticks.forEach((t, i) => t.setAttribute("opacity", i / ticks.length < p ? .9 : .2));
+      $("ring").style.transform = `rotate(${lt * 40}deg) scale(${lerp(.7, 1, ease.outExpo(prog(lt, 0, .6)))})`;
+      $("core").style.transform = `scale(${1 + .15 * Math.sin(lt * 9)})`;
+      const n = Math.floor(clamp((lt - .4) * 22, 0, waitChars.length));
+      waitChars.forEach((c, i) => c.style.visibility = i < n ? "visible" : "hidden");
+      // akhir babak: zum masuk ke titik merah
+      const z = ease.inExpo(prog(lt, 1.85, 2.3));
+      $("s7").style.transform = `scale(${lerp(1, 9, z)})`;
+  }},
+  { id: "s8", start: 14.2, end: 16.0, draw(lt) {
+      const p = ease.outExpo(prog(lt, 0, .7));
+      $("s8a").style.transform = `scale(${lerp(1.6, 1, p)})`;
+      $("s8a").style.filter = `blur(${lerp(30, 0, p)}px)`;
+      $("s8b").style.opacity = prog(lt, .5, .9);
+      $("s8b").style.letterSpacing = `${lerp(.6, .3, ease.out(prog(lt, .5, 1.2)))}em`;
+  }},
+];
+window.DURATION = scenes[scenes.length - 1].end;
+
+// ---------- lukis satu bingkai ----------
+window.renderAt = function (t) {
+  for (const s of scenes) {
+    const on = t >= s.start && t < s.end;
+    $(s.id).style.visibility = on ? "visible" : "hidden";
+    if (on) s.draw(t - s.start, (t - s.start) / (s.end - s.start));
+  }
+  // kilat putih ringkas pada setiap potongan babak (kecuali awal video)
+  const flash = Math.max(0, ...scenes.slice(1).map(s => 1 - clamp((t - s.start) / .1, 0, 1) - (t < s.start ? 1 : 0)));
+  $("flash").style.opacity = flash * .8;
+  // grain bergerak setiap bingkai
+  $("grain").style.transform = `translate(${rnd(Math.floor(t * 24)) * 50 - 25}px, ${rnd(Math.floor(t * 24) + 3) * 50 - 25}px)`;
+};
+
+// ---------- mod pratonton (buka dalam browser) vs mod render ----------
+const RENDER = new URLSearchParams(location.search).has("render");
+function fit() {
+  document.documentElement.style.setProperty("--fit", RENDER ? 1 : Math.min(innerWidth / 1080, innerHeight / 1920));
+}
+fit(); addEventListener("resize", fit);
+if (RENDER) {
+  renderAt(0);
+} else {
+  let t0 = performance.now();
+  addEventListener("click", () => t0 = performance.now()); // klik untuk ulang dari awal
+  (function loop(now) { renderAt(((now - t0) / 1000) % DURATION); requestAnimationFrame(loop); })(t0);
+}
+</script>
+</body>
+</html>
