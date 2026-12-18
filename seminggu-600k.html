@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seminggu, 600K View</title>
+<style>
+  :root { --red: #ff1f30; --red-deep: #b0000f; --bg: #07070a; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+
+  #stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1080px; height: 1920px; overflow: hidden;
+    transform: translate(-50%, -50%) scale(var(--fit, 1));
+    background: var(--bg); color: #fff;
+    font-family: Inter, "Arial Black", Impact, sans-serif; font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+  .scene { position: absolute; inset: 0; display: flex; flex-direction: column;
+           align-items: center; justify-content: center; visibility: hidden; }
+  .big { text-transform: uppercase; line-height: .86; letter-spacing: -0.045em; white-space: nowrap; }
+  .mono { font-family: "JetBrains Mono", monospace; font-weight: 700; letter-spacing: .3em; }
+  .glow { text-shadow: 0 0 30px var(--red), 0 0 90px var(--red), 0 0 160px var(--red-deep); }
+  .grid { background-color: #050507;
+          background-image: radial-gradient(rgba(255,255,255,.14) 1.6px, transparent 1.6px);
+          background-size: 36px 36px; }
+  .particle { position: absolute; left: 0; top: 0; width: 10px; height: 10px; border-radius: 50%;
+              background: var(--red); box-shadow: 0 0 20px 4px var(--red); }
+
+  /* 1. SEMINGGU. */
+  #s1 { background: #f2f2f2; color: #0a0a0a; }
+  #s1 .big { font-size: 172px; }
+
+  /* 2. 0 -> 600K */
+  #s2 { background: radial-gradient(circle at 50% 50%, #3a0006 0%, #0a0003 55%, #000 100%); }
+  #s2n { font-size: 330px; }
+  #s2l { font-size: 56px; margin-top: 40px; color: rgba(255,255,255,.8); }
+
+  /* 3. SEBELUM NI */
+  #s3 { justify-content: flex-start; padding-top: 330px; }
+  #s3h { font-size: 150px; margin-bottom: 150px; }
+  .stat { display: flex; flex-direction: column; align-items: center; margin-bottom: 110px; color: #d9d9d9; }
+  .stat .n { font-size: 250px; }
+  .stat .l { font-size: 44px; margin-top: 24px; color: rgba(255,255,255,.6); }
+
+  /* 4. SATU BENDA */
+  #s4 { background: var(--red); color: #0a0a0a; }
+  #s4k { font-size: 52px; margin-bottom: 60px; }
+  #s4 .big { font-size: 270px; }
+  .speed { position: absolute; left: 0; height: 5px; background: #0a0a0a; border-radius: 4px; }
+
+  /* 5. LANGKAH: kotak taip */
+  #s5 { background: radial-gradient(circle at 50% 40%, #1c0306 0%, #060608 60%); }
+  #s5l { font-size: 34px; color: rgba(255,255,255,.55); margin-bottom: 40px; }
+  .panel { width: 940px; padding: 56px 54px; border-radius: 34px;
+           background: linear-gradient(160deg, rgba(40,44,90,.85), rgba(18,18,40,.9));
+           border: 2px solid rgba(255,255,255,.18);
+           box-shadow: 0 0 0 1px rgba(255,31,48,.4), 0 30px 120px rgba(255,31,48,.35); }
+  .panel .head { display: flex; align-items: center; gap: 16px; margin-bottom: 30px;
+                 font: 600 30px "JetBrains Mono", monospace; color: rgba(255,255,255,.7); }
+  .dot { width: 18px; height: 18px; border-radius: 50%; background: var(--red); box-shadow: 0 0 18px var(--red); }
+  #typed { font: 600 68px/1.45 "JetBrains Mono", monospace; color: #fff; min-height: 300px; }
+  #typed .hl { padding: 0 4px; }
+  #typed .ch { visibility: hidden; }
+  .cursor { display: inline-block; width: 6px; height: 74px; vertical-align: -12px; background: #fff; margin-left: 4px; }
+  #s5a { font-size: 120px; margin-top: 90px; }
+  #s5b { font-size: 150px; margin-top: 14px; color: var(--red); }
+
+  /* 6. HASILNYA */
+  #s6 { justify-content: flex-start; padding-top: 230px; }
+  #s6h { font-size: 120px; margin-bottom: 90px; }
+  .row { display: flex; flex-direction: column; align-items: center; margin-bottom: 70px; }
+  .row .n { font-size: 220px; color: #fff; }
+  .row .l { font-size: 42px; margin-top: 18px; color: rgba(255,255,255,.75); }
+  #eng { display: flex; align-items: center; gap: 30px; }
+  #eng .n { font-size: 130px; }
+  #arrow { width: 130px; height: 160px; }
+
+  /* 7. PENUTUP: loader */
+  #s7 { background: radial-gradient(circle at 50% 46%, #4a0008 0%, #140003 40%, #000 75%); }
+  #s7t { font-size: 34px; color: rgba(255,255,255,.6); margin-bottom: 80px; }
+  #ring { width: 600px; height: 600px; }
+  #ringwrap { position: relative; width: 600px; height: 600px; }
+  #core { position: absolute; left: 225px; top: 225px; width: 150px; height: 150px; border-radius: 50%;
+          background: radial-gradient(circle, #fff 0 12%, var(--red) 30%, rgba(255,31,48,0) 70%); }
+  #wait { font-size: 80px; font-weight: 800; margin-top: 90px; letter-spacing: -0.02em; min-height: 100px; }
+  #wait .ch { visibility: hidden; }
+
+  /* 8. FOLLOW */
+  #s8 { background: var(--red); }
+  #s8a { font-size: 250px; color: #fff; }
+  #s8b { margin-top: 50px; font-size: 48px; color: #0a0a0a; }
+
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  #grain { position: absolute; inset: -50px; pointer-events: none; opacity: .13; mix-blend-mode: overlay;
+           background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  #vignette { position: absolute; inset: 0; pointer-events: none;
+              background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- HOOK -->
+  <div class="scene" id="s1"><div class="big" id="s1w">SEMINGGU.</div></div>
+  <div class="scene" id="s2">
+    <div class="big glow" id="s2n">0</div>
+    <div class="mono" id="s2l">VIEW</div>
+  </div>
+
+  <!-- BABAK 1 -->
+  <div class="scene grid" id="s3">
+    <div class="big" id="s3h">SEBELUM NI…</div>
+    <div class="stat" id="s3a"><div class="big n">&lt;100</div><div class="mono l">VIEW SETIAP VIDEO</div></div>
+    <div class="stat" id="s3b"><div class="big n">282</div><div class="mono l">FOLLOWER</div></div>
+  </div>
+
+  <!-- BABAK 2 -->
+  <div class="scene" id="s4">
+    <div class="mono" id="s4k">MINGGU TU, AKU UBAH</div>
+    <div class="big" id="s4a">SATU</div>
+    <div class="big" id="s4b">BENDA.</div>
+  </div>
+  <div class="scene" id="s5">
+    <div class="mono" id="s5l">LANGKAH AKU</div>
+    <div class="panel" id="s5p">
+      <div class="head"><div class="dot"></div>Claude</div>
+      <div id="typed"></div>
+    </div>
+    <div class="big" id="s5a">BELAJAR &amp; KAJI</div>
+    <div class="big glow" id="s5b">GUNA CLAUDE</div>
+  </div>
+
+  <!-- BABAK 3 -->
+  <div class="scene grid" id="s6">
+    <div class="big" id="s6h">HASILNYA?</div>
+    <div class="row" id="r1"><div class="big n" id="r1n">0</div><div class="mono l">VIEW</div></div>
+    <div class="row" id="r2"><div class="big n" id="r2n">282</div><div class="mono l">FOLLOWER</div></div>
+    <div class="row" id="r3">
+      <div id="eng">
+        <div class="big n">ENGAGEMENT</div>
+        <svg id="arrow" viewBox="0 0 100 120"><path d="M50 4 L94 56 H66 V116 H34 V56 H6 Z" fill="#ff1f30"/></svg>
+      </div>
+      <div class="mono l">NAIK</div>
+    </div>
+  </div>
+
+  <!-- PENUTUP -->
+  <div class="scene" id="s7">
+    <div class="mono" id="s7t">NI PENGALAMAN AKU</div>
+    <div id="ringwrap"><svg id="ring" viewBox="-110 -110 220 220"></svg><div id="core"></div></div>
+    <div id="wait"></div>
+  </div>
+  <div class="scene" id="s8">
+    <div class="big" id="s8a">FOLLOW</div>
+    <div class="mono" id="s8b">UNTUK PART 2</div>
+  </div>
+
+  <div id="grain"></div>
+  <div id="vignette"></div>
+  <div id="flash"></div>
+</div>
+
+<script>
+/* Semua animasi dikira daripada masa t (saat): renderAt(t) lukis satu bingkai. */
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const prog  = (t, s, e) => clamp((t - s) / (e - s));
+const lerp  = (a, b, p) => a + (b - a) * p;
+const rnd   = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const ease = {
+  out:     p => 1 - Math.pow(1 - p, 3),
+  outExpo: p => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p),
+  inExpo:  p => p <= 0 ? 0 : Math.pow(2, 10 * p - 10),
+  inOut:   p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
+  back:    p => { const c = 2.2; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); },
+};
+const shake = (t, amt, seed = 0) => [
+  (rnd(Math.floor(t * 30) + seed) - .5) * 2 * amt,
+  (rnd(Math.floor(t * 30) + seed + 99) - .5) * 2 * amt,
+];
+// "pendaratan": masuk dari besar & kabur ke saiz biasa
+function slam(el, p, from = 1.8, blur = 36) {
+  const e = ease.outExpo(p);
+  el.style.transform = `scale(${lerp(from, 1, e)})`;
+  el.style.filter = `blur(${lerp(blur, 0, e)}px)`;
+  el.style.opacity = clamp(p * 5);
+}
+const fmtK = v => v >= 1000 ? Math.round(v / 1000) + "K" : String(Math.round(v));
+
+// ---------- elemen dijana ----------
+const particles = [];
+for (let i = 0; i < 34; i++) {
+  const p = document.createElement("div"); p.className = "particle";
+  $("s2").appendChild(p); particles.push(p);
+}
+const speedLines = [];
+for (let i = 0; i < 14; i++) {
+  const l = document.createElement("div"); l.className = "speed";
+  $("s4").appendChild(l); speedLines.push(l);
+}
+const PROMPT = "Belajar dan kaji dengan lebih mendalam.";
+const HIGHLIGHT = ["Belajar", "kaji", "mendalam."];
+(function buildTyped() {
+  const words = PROMPT.split(" "); let html = "", i = 0;
+  words.forEach((w, wi) => {
+    html += `<span class="${HIGHLIGHT.includes(w) ? "hl" : ""}">` +
+            [...w].map(c => `<span class="ch" data-i="${i++}">${c}</span>`).join("") + "</span>";
+    if (wi < words.length - 1) html += `<span class="ch" data-i="${i++}"> </span>`;
+  });
+  $("typed").innerHTML = html + '<span class="cursor" id="cursor"></span>';
+})();
+const typedChars = [...document.querySelectorAll("#typed .ch")];
+const WAIT = "Nak tahu langkah penuh?";
+$("wait").innerHTML = [...WAIT].map(c => `<span class="ch">${c === " " ? "&nbsp;" : c}</span>`).join("");
+const waitChars = [...document.querySelectorAll("#wait .ch")];
+(function buildRing() {
+  let svg = "";
+  for (let i = 0; i < 72; i++) {
+    const a = i / 72 * Math.PI * 2, r1 = i % 6 ? 92 : 86;
+    svg += `<line class="tick" x1="${Math.sin(a) * r1}" y1="${-Math.cos(a) * r1}" x2="${Math.sin(a) * 100}" y2="${-Math.cos(a) * 100}" stroke="#fff" stroke-width="1.6" opacity=".25"/>`;
+  }
+  svg += `<circle id="arc" r="78" fill="none" stroke="#ff1f30" stroke-width="3" stroke-linecap="round" transform="rotate(-90)" stroke-dasharray="490" stroke-dashoffset="490"/>`;
+  $("ring").innerHTML = svg;
+})();
+const ticks = [...document.querySelectorAll("#ring .tick")];
+
+// ---------- babak ----------
+const scenes = [
+  // HOOK: "Seminggu je. Satu video aku cecah 600 ribu view."
+  { id: "s1", start: 0.0, end: 1.3, draw(lt) {
+      slam($("s1w"), prog(lt, 0, .7), 2.2, 44);
+      const [sx, sy] = shake(lt, 16 * (1 - prog(lt, 0, .6)), 1);
+      $("s1").style.transform = `translate(${sx}px,${sy}px) scale(${lerp(1, 1.06, prog(lt, .6, 1.3))})`;
+  }},
+  { id: "s2", start: 1.3, end: 3.0, draw(lt) {
+      const c = ease.out(prog(lt, 0, 1.1));
+      $("s2n").textContent = fmtK(c * 600000);
+      const land = prog(lt, 1.1, 1.35);
+      $("s2n").style.transform = `scale(${lt < 1.1 ? lerp(.85, 1, c) : lerp(1.12, 1, ease.out(land))})`;
+      $("s2l").style.opacity = prog(lt, .2, .5);
+      particles.forEach((el, i) => {
+        const x = rnd(i) * 1080, y0 = 400 + rnd(i + 50) * 1200, sp = 80 + rnd(i + 7) * 260;
+        el.style.transform = `translate(${x + Math.sin(lt * 2 + i) * 20}px, ${y0 - lt * sp}px) scale(${.4 + rnd(i + 3) * 1.4})`;
+        el.style.opacity = (.3 + rnd(i + 9) * .7) * prog(lt, 0, .3);
+      });
+      const [sx, sy] = shake(lt, lt > 1.1 ? 12 * (1 - land) : 0, 2);
+      $("s2").style.transform = `translate(${sx}px,${sy}px)`;
+  }},
+
+  // BABAK 1: "Sebelum ni, video aku dapat bawah 100 view je. Follower pun 282 orang sahaja."
+  { id: "s3", start: 3.0, end: 10.0, draw(lt) {
+      const h = ease.outExpo(prog(lt, 0, .6));
+      $("s3h").style.transform = `translateX(${lerp(-1100, 0, h)}px) skewX(${lerp(-25, 0, h)}deg)`;
+      // setiap angka: mendarat, kemudian mengecil & pudar (sebab ia angka "lama")
+      [["s3a", 1.0], ["s3b", 3.0]].forEach(([id, t0]) => {
+        const el = $(id), inn = ease.outExpo(prog(lt, t0, t0 + .6)), fade = ease.inOut(prog(lt, t0 + 1.4, t0 + 2.2));
+        el.style.opacity = clamp(prog(lt, t0, t0 + .12)) * lerp(1, .35, fade);
+        el.style.transform = `scale(${lerp(1.6, 1, inn) * lerp(1, .78, fade)}) translateY(${fade * 20}px)`;
+        el.style.filter = `blur(${lerp(30, 0, inn)}px) grayscale(1)`;
+      });
+      const out = ease.inExpo(prog(lt, 6.6, 7.0));
+      $("s3").style.transform = `scale(${lerp(1, 1.5, out)})`;
+      $("s3").style.filter = `blur(${out * 24}px)`;
+  }},
+
+  // BABAK 2: "Minggu tu, aku ubah satu benda. Aku belajar dan kaji dengan lebih mendalam, guna Claude. Itu je."
+  { id: "s4", start: 10.0, end: 12.0, draw(lt) {
+      $("s4k").style.opacity = prog(lt, 0, .3);
+      [["s4a", .15], ["s4b", .3]].forEach(([id, d]) => {
+        const p = ease.outExpo(prog(lt, d, d + .8)), v = 1 - p;
+        $(id).style.transform = `scaleX(${lerp(5, 1, p)}) scaleY(${lerp(.6, 1, p)})`;
+        $(id).style.opacity = prog(lt, d, d + .05);
+        $(id).style.textShadow = [1, 2, 3, 4].map(k => `${-k * 60 * v}px 0 0 rgba(10,10,10,${.35 / k})`).join(",");
+      });
+      const v = 1 - ease.outExpo(prog(lt, .15, 1.1));
+      speedLines.forEach((l, i) => {
+        const y = 300 + rnd(i + 20) * 1300, len = 200 + rnd(i) * 500, sp = 2500 + rnd(i + 4) * 2500;
+        const x = 1200 - ((lt * sp + rnd(i + 8) * 2000) % 2600);
+        Object.assign(l.style, { top: `${y}px`, width: `${len}px`, transform: `translateX(${x}px)`, opacity: .15 + .6 * v });
+      });
+      const [sx, sy] = shake(lt, 10 * v, 5);
+      $("s4").style.transform = `translate(${sx}px,${sy}px)`;
+  }},
+  { id: "s5", start: 12.0, end: 18.0, draw(lt) {
+      const e = ease.outExpo(prog(lt, 0, .5));
+      $("s5p").style.transform = `translateY(${lerp(140, 0, e)}px) scale(${lerp(.9, 1, e)})`;
+      $("s5p").style.opacity = e;
+      $("s5l").style.opacity = prog(lt, .1, .4);
+      const n = Math.floor(clamp((lt - .4) * 16, 0, typedChars.length));
+      typedChars.forEach((c, i) => c.style.visibility = i < n ? "visible" : "hidden");
+      document.querySelectorAll("#typed .hl").forEach(h => {
+        h.style.background = n > +h.lastElementChild.dataset.i ? "rgba(255,31,48,.85)" : "transparent";
+      });
+      $("cursor").style.opacity = (Math.floor(lt * 3) % 2 === 0 || n < typedChars.length) ? 1 : 0;
+      if (n > 0) typedChars[n - 1].after($("cursor")); else $("typed").prepend($("cursor"));
+      slam($("s5a"), prog(lt, 3.0, 3.6), 1.7, 30);
+      slam($("s5b"), prog(lt, 3.5, 4.1), 2.0, 36);
+      const [sx, sy] = shake(lt, 12 * (1 - prog(lt, 3.6, 4.0)) * (lt > 3.6 ? 1 : 0), 7);
+      const z = ease.inExpo(prog(lt, 5.6, 6.0));
+      $("s5").style.transform = `translate(${sx}px,${sy}px) scale(${lerp(1, 2.4, z)})`;
+      $("s5").style.filter = `blur(${z * 20}px)`;
+  }},
+
+  // BABAK 3: "Hasilnya? 600 ribu view. Follower naik sampai 2 ribu lebih. Engagement pun naik."
+  { id: "s6", start: 18.0, end: 25.0, draw(lt) {
+      const h = ease.outExpo(prog(lt, 0, .5));
+      $("s6h").style.transform = `translateY(${lerp(-200, 0, h)}px)`;
+      $("s6h").style.opacity = h;
+      // baris 1: 0 -> 600K
+      const c1 = ease.out(prog(lt, .7, 1.9));
+      $("r1").style.opacity = prog(lt, .7, .85);
+      $("r1n").textContent = fmtK(c1 * 600000);
+      // baris 2: 282 -> 2K+
+      const c2 = ease.out(prog(lt, 2.4, 3.6));
+      $("r2").style.opacity = prog(lt, 2.4, 2.55);
+      $("r2n").textContent = c2 >= 1 ? "2K+" : Math.round(lerp(282, 2000, c2)).toLocaleString("en");
+      // baris 3: ENGAGEMENT + anak panah naik
+      const c3 = prog(lt, 4.2, 4.8);
+      slam($("r3"), c3, 1.6, 28);
+      $("arrow").style.transform = `translateY(${lerp(80, 0, ease.back(prog(lt, 4.4, 5.0))) + Math.sin(lt * 6) * 6 * (lt > 5 ? 1 : 0)}px)`;
+      // setiap kali nombor "mendarat": baris bercahaya merah + gegar
+      [["r1n", 1.9], ["r2n", 3.6]].forEach(([id, tl]) => {
+        const g = 1 - prog(lt, tl, tl + .5);
+        $(id).style.textShadow = lt >= tl ? `0 0 ${30 + 60 * g}px var(--red), 0 0 ${90 + 80 * g}px var(--red)` : "none";
+        $(id).style.color = lt >= tl ? "#fff" : "rgba(255,255,255,.85)";
+        $(id).style.transform = `scale(${lt >= tl ? lerp(1, 1.1, g) : 1})`;
+      });
+      const hits = [1.9, 3.6, 4.8].map(tl => lt >= tl ? 1 - prog(lt, tl, tl + .25) : 0);
+      const [sx, sy] = shake(lt, 14 * Math.max(...hits), 9);
+      const z = ease.inExpo(prog(lt, 6.6, 7.0));
+      $("s6").style.transform = `translate(${sx}px,${sy}px) scale(${lerp(1, 1.6, z)})`;
+      $("s6").style.filter = `blur(${z * 24}px)`;
+  }},
+
+  // PENUTUP: "Ni pengalaman aku. Nak tahu langkah penuh? Follow untuk part 2."
+  { id: "s7", start: 25.0, end: 27.4, draw(lt) {
+      $("s7t").style.opacity = prog(lt, 0, .4);
+      const p = ease.inOut(prog(lt, 0, 1.8));
+      $("arc").setAttribute("stroke-dashoffset", 490 * (1 - p));
+      ticks.forEach((t, i) => t.setAttribute("opacity", i / ticks.length < p ? .9 : .2));
+      $("ring").style.transform = `rotate(${lt * 40}deg) scale(${lerp(.7, 1, ease.outExpo(prog(lt, 0, .6)))})`;
+      $("core").style.transform = `scale(${1 + .15 * Math.sin(lt * 9)})`;
+      const n = Math.floor(clamp((lt - .5) * 20, 0, waitChars.length));
+      waitChars.forEach((c, i) => c.style.visibility = i < n ? "visible" : "hidden");
+      const z = ease.inExpo(prog(lt, 2.0, 2.4));
+      $("s7").style.transform = `scale(${lerp(1, 9, z)})`;
+  }},
+  { id: "s8", start: 27.4, end: 29.5, draw(lt) {
+      slam($("s8a"), prog(lt, 0, .7), 1.7, 30);
+      $("s8b").style.opacity = prog(lt, .5, .9);
+      $("s8b").style.letterSpacing = `${lerp(.6, .3, ease.out(prog(lt, .5, 1.2)))}em`;
+      $("s8a").style.transform += ` scale(${1 + .03 * Math.sin(lt * 5) * prog(lt, .8, 1.2)})`;
+  }},
+];
+window.DURATION = scenes[scenes.length - 1].end;
+
+window.renderAt = function (t) {
+  for (const s of scenes) {
+    const on = t >= s.start && t < s.end;
+    $(s.id).style.visibility = on ? "visible" : "hidden";
+    if (on) s.draw(t - s.start);
+  }
+  const flash = Math.max(0, ...scenes.slice(1).map(s => t < s.start ? 0 : 1 - clamp((t - s.start) / .1)));
+  $("flash").style.opacity = flash * .8;
+  $("grain").style.transform = `translate(${rnd(Math.floor(t * 24)) * 50 - 25}px, ${rnd(Math.floor(t * 24) + 3) * 50 - 25}px)`;
+};
+
+const RENDER = new URLSearchParams(location.search).has("render");
+function fit() {
+  document.documentElement.style.setProperty("--fit", RENDER ? 1 : Math.min(innerWidth / 1080, innerHeight / 1920));
+}
+fit(); addEventListener("resize", fit);
+if (RENDER) renderAt(0);
+else {
+  let t0 = performance.now();
+  addEventListener("click", () => t0 = performance.now());
+  (function loop(now) { renderAt(((now - t0) / 1000) % DURATION); requestAnimationFrame(loop); })(t0);
+}
+</script>
+</body>
+</html>

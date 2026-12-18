@@ -1,5 +1,5 @@
 // Render animation.html -> MP4 (1080x1920), frame by frame.
-// Usage:  node render.js [output.mp4]      (env FPS=30 by default)
+// Usage:  node render.js [output.mp4] [page.html]   (default page: animation.html, env FPS=30)
 // Needs:  Node.js, ffmpeg, and Playwright (npm i playwright && npx playwright install chromium)
 const { chromium } = require("playwright");
 const { spawn } = require("child_process");
@@ -7,11 +7,12 @@ const path = require("path");
 
 const FPS = Number(process.env.FPS || 30);
 const OUT = process.argv[2] || "output.mp4";
+const PAGE = process.argv[3] || "animation.html";
 
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
-  await page.goto("file://" + path.resolve(__dirname, "animation.html") + "?render");
+  await page.goto("file://" + path.resolve(__dirname, PAGE) + "?render");
   await page.evaluate(() => document.fonts.ready);
 
   const duration = await page.evaluate(() => window.DURATION);
