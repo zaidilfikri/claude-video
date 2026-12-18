@@ -38,8 +38,8 @@
   #s2l { font-size: 56px; margin-top: 40px; color: rgba(255,255,255,.8); }
 
   /* 3. SEBELUM NI */
-  #s3 { justify-content: flex-start; padding-top: 330px; }
-  #s3h { font-size: 150px; margin-bottom: 150px; }
+  #s3 { justify-content: flex-start; padding-top: 420px; }
+  #s3h { font-size: 128px; margin-bottom: 150px; }
   .stat { display: flex; flex-direction: column; align-items: center; margin-bottom: 110px; color: #d9d9d9; }
   .stat .n { font-size: 250px; }
   .stat .l { font-size: 44px; margin-top: 24px; color: rgba(255,255,255,.6); }
@@ -65,17 +65,17 @@
   #typed .ch { visibility: hidden; }
   .cursor { display: inline-block; width: 6px; height: 74px; vertical-align: -12px; background: #fff; margin-left: 4px; }
   #s5a { font-size: 120px; margin-top: 90px; }
-  #s5b { font-size: 150px; margin-top: 14px; color: var(--red); }
+  #s5b { font-size: 128px; margin-top: 14px; color: var(--red); }
 
   /* 6. HASILNYA */
-  #s6 { justify-content: flex-start; padding-top: 230px; }
+  #s6 { justify-content: flex-start; padding-top: 330px; }
   #s6h { font-size: 120px; margin-bottom: 90px; }
   .row { display: flex; flex-direction: column; align-items: center; margin-bottom: 70px; }
   .row .n { font-size: 220px; color: #fff; }
   .row .l { font-size: 42px; margin-top: 18px; color: rgba(255,255,255,.75); }
   #eng { display: flex; align-items: center; gap: 30px; }
-  #eng .n { font-size: 130px; }
-  #arrow { width: 130px; height: 160px; }
+  #eng .n { font-size: 112px; }
+  #arrow { width: 100px; height: 124px; }
 
   /* 7. PENUTUP: loader */
   #s7 { background: radial-gradient(circle at 50% 46%, #4a0008 0%, #140003 40%, #000 75%); }
@@ -290,7 +290,7 @@ const scenes = [
       const n = Math.floor(clamp((lt - .4) * 16, 0, typedChars.length));
       typedChars.forEach((c, i) => c.style.visibility = i < n ? "visible" : "hidden");
       document.querySelectorAll("#typed .hl").forEach(h => {
-        h.style.background = n > +h.lastElementChild.dataset.i ? "rgba(255,31,48,.85)" : "transparent";
+        h.style.background = n > +[...h.querySelectorAll(".ch")].pop().dataset.i ? "rgba(255,31,48,.85)" : "transparent";
       });
       $("cursor").style.opacity = (Math.floor(lt * 3) % 2 === 0 || n < typedChars.length) ? 1 : 0;
       if (n > 0) typedChars[n - 1].after($("cursor")); else $("typed").prepend($("cursor"));

@@ -256,7 +256,7 @@ const scenes = [
       typedChars.forEach((c, i) => c.style.visibility = i < n ? "visible" : "hidden");
       // highlight merah muncul hanya bila seluruh perkataan siap ditaip
       document.querySelectorAll("#typed .hl").forEach(h => {
-        const last = +h.lastElementChild.dataset.i;
+        const last = +[...h.querySelectorAll(".ch")].pop().dataset.i;
         h.style.background = n > last ? "rgba(255,31,48,.85)" : "transparent";
       });
       $("cursor").style.opacity = (Math.floor(lt * 3) % 2 === 0 || n < typedChars.length) ? 1 : 0;
