@@ -83,11 +83,11 @@
 
 ## Idea seterusnya
 
-Fakta setiap idea perlu disemak sebelum buat skrip.
+Fakta setiap idea perlu disemak sebelum buat skrip. Persaingan disemak pada 31 Dis 2026 dengan carian BM di YouTube (10 hasil teratas setiap topik). TikTok belum disemak.
 
-1. **Terowong SMART:** "Terowong ni sekejap jalan raya, sekejap jadi longkang banjir?!" Sambungan paling dekat dengan video 718K.
-2. **Jambatan Pulau Pinang:** "Macam mana orang tanam tiang jambatan dalam laut?"
-3. **LRT tanpa pemandu:** "Eh, siapa yang bawa LRT ni?!"
-4. **Lampu isyarat:** "Macam mana lampu ni tahu kereta kita dah sampai?"
-5. **Tandas kapal terbang:** "Lepas flush, benda tu pergi mana?!"
-6. **Air paip kondo:** "Macam mana air boleh naik sampai tingkat 30?"
+1. **Pam minyak:** "Macam mana pam minyak tahu tangki kita dah penuh?!" Tiada video penerangan dalam hasil carian.
+2. **Lampu isyarat:** "Macam mana lampu ni tahu kereta kita dah sampai?" Tiada video penerangan dalam hasil carian.
+3. **Mesin ATM:** "Macam mana ATM kira duit tak pernah silap?" Tiada video penerangan dalam hasil carian.
+4. **Kren menara:** "Siapa yang angkat kren ni naik ke atas bangunan?!" Ada beberapa video BM dan Indonesia, semuanya panjang.
+
+Ditolak kerana dah ramai buat atau dah ada video kuat: Terowong SMART (disahkan pemilik akaun), jambatan dalam laut, dan ke mana pergi lepas flush.
