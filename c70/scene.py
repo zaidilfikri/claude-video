@@ -710,6 +710,8 @@ def render(out, cam, scale=1.0, samples=64, border=None, exposure=0.0):
     s.cycles.use_denoising = True
     s.cycles.max_bounces = 6
     s.cycles.volume_bounces = 1
+    s.cycles.volume_biased = True                         # 3x lebih laju, rupa sama
+    s.cycles.volume_step_rate = 3
     s.cycles.sample_clamp_indirect = 4
     s.render.resolution_x, s.render.resolution_y = 1080, 1920
     s.render.resolution_percentage = int(scale * 100)

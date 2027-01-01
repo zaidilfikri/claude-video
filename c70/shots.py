@@ -24,7 +24,7 @@ def anim(out, cam):
             continue
         t = time.time()
         mp.inputs["Location"].default_value = (0.75 * i / 15, 0, -0.35 * i / 15)
-        scene.render(p, cam, 0.5, 24, border)
+        scene.render(p, cam, 0.3, 12, border)
         print("FRAME", cam, i, round(time.time() - t, 1), flush=True)
 
 

@@ -91,11 +91,10 @@ def bloom(im):
 
 @functools.lru_cache(6)
 def delta(cam, i):
-    """Beza asap frame i berbanding gambar penuh, dibesarkan ke saiz penuh."""
-    p = os.path.join(A.render, f"anim_{cam}", f"{i:03d}.png")
-    fr = Image.open(p).convert("RGB")
-    full = Image.open(os.path.join(A.render, cam + "1.png")).convert("RGB")
-    b = np.asarray(fr).astype(np.float32) - np.asarray(full.resize(fr.size, Image.BOX)).astype(np.float32)
+    """Beza asap frame i berbanding frame 0 (keadaan dalam gambar penuh), dibesarkan."""
+    d = os.path.join(A.render, f"anim_{cam}")
+    a, z = (np.asarray(Image.open(os.path.join(d, f"{k:03d}.png")).convert("RGB")).astype(np.float32) for k in (i, 0))
+    b, size = a - z, still(cam + "1").shape[1::-1]
     x0, y0, x1, y1 = (0.0, 0.25, 0.62, 0.95) if cam == "volume" else (0.0, 0.33, 0.24, 0.80)
     h, w = b.shape[:2]
     X = np.linspace(0, 1, w)[None, :]
@@ -105,7 +104,7 @@ def delta(cam, i):
         return np.clip((v - a) / soft, 0, 1) * np.clip((c - v) / soft, 0, 1)
     m = np.clip((x1 - 0.01 - X) / 0.05, 0, 1) * edge(Y, y0 + 0.01, y1 - 0.01, 0.05)
     b *= m[..., None]
-    ch = [np.asarray(Image.fromarray(b[..., c]).filter(ImageFilter.GaussianBlur(0.8)).resize(full.size, Image.BICUBIC))
+    ch = [np.asarray(Image.fromarray(b[..., c]).filter(ImageFilter.GaussianBlur(0.8)).resize(size, Image.BICUBIC))
           for c in range(3)]
     return np.stack(ch, -1)
 
