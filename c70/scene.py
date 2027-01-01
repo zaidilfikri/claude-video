@@ -404,7 +404,7 @@ def motor():
     # lampu belakang dan nombor plat
     box((-0.835, 0, 0.60), (0.05, 0.085, 0.065), "tail", bev=0.015)
     box((-0.875, 0, 0.50), (0.008, 0.19, 0.115), "black", rot=(0, 0.2, 0), bev=0.003)
-    text("SAMAD\n70", (-0.881, 0, 0.51), (math.pi / 2 - 0.0, 0, -math.pi / 2), 0.05, "white")
+    text("SAMAD\n70", (-0.8804, 0, 0.516), (math.pi / 2 - 0.2, 0, -math.pi / 2), 0.046, "white")
 
     # enjin baring
     slab(spline([(0.06, 0.40), (0.09, 0.30), (0.02, 0.215), (-0.14, 0.205), (-0.22, 0.28), (-0.17, 0.38)], 6),
