@@ -65,6 +65,29 @@ def timeline(info):
     return clips, caps, shots, t
 
 
+def timeline_penuh(info):
+    """Untuk satu fail suara penuh: masa mula setiap perkataan, dan masa habis di hujung senarai."""
+    m, caps, shots = info["mula"], [], []
+    order = HOOK + [(f"{e['id']}_{k}", e["cap"][k]) for e in EFEK for k in (0, 1)] + TUTUP
+    for q, (key, cap) in enumerate(order):
+        words, s = cap.split(), m[key]
+        assert len(s) == len(words) + 1, (key, len(s), len(words))
+        nxt = m[order[q + 1][0]][0] if q + 1 < len(order) else info["panjang"]
+        k = math.ceil(len(words) / 3)
+        cuts = [round(i * len(words) / k) for i in range(k + 1)]
+        for i, j in zip(cuts, cuts[1:]):
+            caps.append([s[i], s[j] if j < len(words) else min(nxt, s[j] + 0.3), words[i:j], s[i:j]])
+    cut = [m[e["id"] + "_0"][0] - 0.13 for e in EFEK] + [m["e1_0"][0] - 0.13]
+    shots.append(dict(kind="hook", t0=0, t1=cut[0], sweep=m["h3_0"][0] + 0.25))
+    for i, e in enumerate(EFEK):
+        on = m[e["id"] + "_1"][0] - 0.42
+        if e["id"] == "volume":                             # gelak dulu, asap terus keluar
+            on = m["volume_0"][-1] + 0.05
+        shots.append(dict(kind="fx", i=i, e=e, t0=cut[i], t1=cut[i + 1], on=on))
+    shots.append(dict(kind="end", t0=cut[-1], t1=info["panjang"], back=m["e5_0"][0] - 0.05))
+    return [("penuh", 0.0)], caps, shots, info["panjang"]
+
+
 # ------------------------------------------------------------ lukisan
 @functools.lru_cache(None)
 def font(name, size):
@@ -384,7 +407,7 @@ def sound(clips, shots, T, sr=44100):
                     tt += (0.055 if tt < 0.5 else 0.082) * r.uniform(0.96, 1.05)
                 e = signal.sosfilt(signal.butter(2, 1500, "low", fs=sr, output="sos"), e)
                 e *= np.clip(x / 0.08, 0, 1) * np.clip((d - x) / 0.35, 0, 1)
-                add(fx, s["on"] + 0.05, e, 0.20)
+                add(fx, s["on"] + 0.05, e, 0.08)
         else:
             for i in range(8):
                 add(fx, s["t0"] + 0.9 + 1.7 * i / 8, click(), 0.14)
@@ -428,7 +451,7 @@ if __name__ == "__main__":
     ap.add_argument("--audio-sahaja", action="store_true", help="guna semula gambar dari --out, tukar bunyi saja")
     A = ap.parse_args()
     info = json.load(open(os.path.join(A.suara, "info.json")))
-    clips, caps, shots, T = timeline(info)
+    clips, caps, shots, T = (timeline_penuh if "mula" in info else timeline)(info)
     if A.pegun is not None:
         for t in A.pegun or [s["t1"] - 0.5 for s in shots]:
             frame(t, caps, shots).save(f"{A.out}_{t:05.2f}.png")
