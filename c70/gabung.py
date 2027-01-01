@@ -12,7 +12,7 @@ from multiprocessing import Pool
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
-from scipy import signal
+from scipy import ndimage, signal
 from scipy.io import wavfile
 
 from naskhah import EFEK, HOOK, TUTUP
@@ -104,7 +104,7 @@ def delta(cam, i):
         return np.clip((v - a) / soft, 0, 1) * np.clip((c - v) / soft, 0, 1)
     m = np.clip((x1 - 0.01 - X) / 0.05, 0, 1) * edge(Y, y0 + 0.01, y1 - 0.01, 0.05)
     b *= m[..., None]
-    ch = [np.asarray(Image.fromarray(b[..., c]).filter(ImageFilter.GaussianBlur(0.8)).resize(size, Image.BICUBIC))
+    ch = [np.asarray(Image.fromarray(ndimage.gaussian_filter(b[..., c], 0.8)).resize(size, Image.BICUBIC))
           for c in range(3)]
     return np.stack(ch, -1)
 
